@@ -3,7 +3,7 @@
 // The staged screenshots set the state directly (shots.js); free play runs
 // the engine below, which produces the same kind of numbers.
 import {
-  MATCH_SECONDS, MAX_SUBS, ULTIMATE_COST, ULTIMATES, MEMORY,
+  MATCH_MINUTES, MATCH_SECONDS, MAX_SUBS, ULTIMATE_COST, ULTIMATES, MEMORY,
 } from "./config.js";
 import { mulberry32, chance, pick } from "./random.js";
 
@@ -46,8 +46,14 @@ export function memoryBadge(state) {
   return `MEMORY: FORM ${form} • STREAK ${mem.streak} WINS • RIVALRY DRAGON ${mem.rivalry.dragon}-${mem.rivalry.tiger} TIGER`;
 }
 
-export function dilemmaText() {
-  return `DILEMMA: ULTIMATE COSTS ${ULTIMATE_COST} CHI — SPEND NOW OR SAVE IT FOR THE LAST 10 MINUTES?`;
+export function dilemmaText(state) {
+  // The dilemma names the time that is actually left: at 87:00 only 3
+  // minutes remain, so "the last 10 minutes" would already be over. With
+  // 10+ minutes left it keeps the standing "last 10 minutes" wording.
+  const remaining = state ? Math.max(1, MATCH_MINUTES - Math.floor(state.clock / 60)) : 10;
+  const last = remaining >= 10 ? 10 : remaining;
+  const unit = last === 1 ? "MINUTE" : "MINUTES";
+  return `DILEMMA: ULTIMATE COSTS ${ULTIMATE_COST} CHI — SPEND NOW OR SAVE IT FOR THE LAST ${last} ${unit}?`;
 }
 
 function log(state, msg) {

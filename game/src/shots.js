@@ -78,7 +78,9 @@ export function stageShot(name) {
       { goals: 1, shots: 5, onTarget: 3, ultimates: 2, passes: 18, subs: 2 });
     s.banner = "THE DECISIVE ATTACK";
     s.bannerKind = "cover";
-    s.threat = "TIGER THREAT: TIGER PALM READY";
+    // TIGER PALM was used at 74:00, so it cannot be READY here; the only
+    // ultimate still unused at 87:00 is GOLDEN GLOVES (keeper).
+    s.threat = "TIGER THREAT: GOLDEN GLOVES READY";
     s.feed = [
       "67:00 GOAL — DRAGON Crane Shot. 2-1.",
       "74:00 TIGER PALM — DRAGON steals the ball.",

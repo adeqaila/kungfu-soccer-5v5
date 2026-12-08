@@ -97,7 +97,7 @@ export function render(ctx, state, images) {
     text(ctx, "⚠  " + state.threat, 640, 222, 21, "#ffd2d2", "center");
     // ---- Zone F: dilemma (labelled price, y 240-268) ----
     bar(ctx, 16, 240, W - 32, 28, "rgba(20, 14, 4, 0.9)");
-    text(ctx, dilemmaText(), 640, 254, 20, PALETTE.gold, "center");
+    text(ctx, dilemmaText(state), 640, 254, 20, PALETTE.gold, "center");
     // ---- feed: latest event, one line (y 272-300) ----
     const last = state.feed[state.feed.length - 1] || "";
     bar(ctx, 16, 272, W - 32, 28, "rgba(16, 12, 8, 0.7)");
