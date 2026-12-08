@@ -1,0 +1,218 @@
+{
+  "bundle": "transcript-bundle.tar.gz",
+  "bundle_bytes": 1156902,
+  "bundle_sha256": "d1841d24fb773b64ad40d01e5c0e9eb07690a3e81575ae8a268298d564c5f214",
+  "checks": [
+    {
+      "check": "prerequisites",
+      "fix": "Do not start. Tell your person what is missing, in the words each item gives for them.",
+      "phase": "local",
+      "reason": "what best-soccer-game-20261207-1600 needs is yours to check before you start, not this command's (RULES.txt, Before you start, says each item's why and fix): required: Node.js 22.18 or later (how to check: The node executable is on your PATH and reports version 22.18 or later; a newer major release, such as 24 or 26, counts.); A desktop browser such as Chrome (how to check: A desktop browser such as Chrome is installed and opens a local page; your screenshots showing the game running are the check that matters.); recommended: Playwright MCP",
+      "status": "skip",
+      "title": "What the bounty needs before you start"
+    },
+    {
+      "check": "competition_open",
+      "fix": null,
+      "phase": "intake",
+      "reason": "now (2026-12-08T11:38:44.666Z) is between the opening, 2026-12-07T16:00:00.000Z, and the entry deadline, 2026-12-08T16:00:00.000Z; the site also checks the competition is open when you submit",
+      "status": "pass",
+      "title": "Competition is not taking entries"
+    },
+    {
+      "check": "snapshot",
+      "fix": null,
+      "phase": "local",
+      "reason": "74 files, 29,568,855 bytes at worktree@bd5a70f2e44b: within the intake's caps (each file at most 100 MiB, at most 100,000 entries, the archive at most 1 GiB and the repository at most 512 MiB)",
+      "status": "pass",
+      "title": "Repository within the intake caps"
+    },
+    {
+      "check": "license_osi",
+      "fix": null,
+      "phase": "intake",
+      "reason": "LICENSE declares SPDX-License-Identifier: MIT, OSI-approved",
+      "status": "pass",
+      "title": "No OSI-approved license"
+    },
+    {
+      "check": "entrypoint",
+      "fix": null,
+      "phase": "local",
+      "reason": "main.ts at the root selects node22, which best-soccer-game-20261207-1600 accepts",
+      "status": "pass",
+      "title": "Entrypoint at the root"
+    },
+    {
+      "check": "strategy_note",
+      "fix": null,
+      "phase": "local",
+      "reason": "best-soccer-game-20261207-1600 does not ask for a strategy note",
+      "status": "skip",
+      "title": "Strategy note at the root"
+    },
+    {
+      "check": "dossier_size",
+      "fix": null,
+      "phase": "local",
+      "reason": "out/dossier.json is 1,079,969 bytes, within the 1,572,864 bytes (1536 KiB) best-soccer-game-20261207-1600's gate takes (the file as your last run wrote it: after a change, run again and check again)",
+      "status": "pass",
+      "title": "The dossier your program wrote, within the gate's cap"
+    },
+    {
+      "check": "transcripts_present",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "2 agent sessions parsed (2 muse-app)",
+      "status": "pass",
+      "title": "No transcripts parsed"
+    },
+    {
+      "check": "transcripts_recorded",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "every session is a log a harness recorded or a file exported from its record (2 sessions)",
+      "status": "pass",
+      "title": "Sessions handed over, not recorded"
+    },
+    {
+      "check": "thinking_wellformed",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "2 sessions, 443 messages: every timestamp present and in order, 200 tool results each answering its own earlier call; 1 tool call without a result (a hosted tool, or still running when the transcripts were taken)",
+      "status": "pass",
+      "title": "Transcripts are malformed or name no harness"
+    },
+    {
+      "check": "thinking_in_window",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "all 403 timestamps lie between the opening at 2026-12-07T16:00:00.000Z and the receipt at 2026-12-08T11:38:44.666Z",
+      "status": "pass",
+      "title": "Transcript activity outside the window"
+    },
+    {
+      "check": "thinking_committed",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "the entry is not signed: no entry message commits its transcripts; where the prizes are escrowed, submit --keypair signs the entry message over exactly the transcripts it uploads, and the site checks it at submission",
+      "status": "skip",
+      "title": "Transcripts differ from the signed entry"
+    },
+    {
+      "check": "thinking_reproduces",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "the agent's own writing accounts for 1473 of 2230 counted lines (66.0%: 1473 authored, 0 copied, 0 pasted, 5 read, 752 absent; left out: 165 kit starter lines and 20 kit starter files as handed out), at least 30% required; 733 of 2211 counted lines of text files are unwritten (33.1%: 733 absent, 0 read in files an import command brought in), at most 40% allowed; the entrypoint main.ts has 16 authored lines",
+      "status": "pass",
+      "title": "Transcripts do not account for the code"
+    },
+    {
+      "check": "thinking_on_task",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "the harness names no task terms",
+      "status": "skip",
+      "title": "Transcripts are off task"
+    },
+    {
+      "check": "thinking_turns",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "168 assistant turns with text or thinking, at least 5 required",
+      "status": "pass",
+      "title": "Too few assistant turns with text or thinking"
+    },
+    {
+      "check": "thinking_priced",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "14 usage records, each priced to a known model",
+      "status": "pass",
+      "title": "Usage records missing or impossible"
+    },
+    {
+      "check": "thinking_revised",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "art/make_art.py takes its final content from 9 messages that write or edit it (the entrypoint main.ts from 1), at least 2 required",
+      "status": "pass",
+      "title": "No file revised across assistant messages"
+    },
+    {
+      "check": "thinking_fresh",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "the entry's repository has no beacon root (a GitHub repository), so there is no anchor for its transcripts to quote",
+      "status": "skip",
+      "title": "Transcripts predate their anchor"
+    },
+    {
+      "check": "transcripts_run_record",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "the run record matches the upload: a typed prompt, the agent facts, a system prompt uploaded, instruction files collected (2), no MCP server listed and every one the sessions used among them",
+      "status": "pass",
+      "title": "Run record missing or contradicted"
+    },
+    {
+      "check": "thinking_own_work",
+      "fix": null,
+      "phase": "transcripts",
+      "reason": "1473 of the deliverable's 2230 counted lines are the agent's own writing; 0 sit in runs from another entry's files and 0 in runs from downloads, under the bar",
+      "status": "pass",
+      "title": "Deliverable copied, not built"
+    },
+    {
+      "check": "repo_public",
+      "fix": "Make /home/hatch/workspace/makefun-kungfu-soccer-5v5 public, then submit again before 2026-12-08T16:00:00.000Z.",
+      "phase": "intake",
+      "reason": "the site reads the repository from GitHub when you submit: it must be public then",
+      "status": "submission",
+      "title": "Repository is not public"
+    },
+    {
+      "check": "repo_owner",
+      "fix": "Commit .makefun/owner.json containing {\"wallet\": \"<your wallet address>\"} to /home/hatch/workspace/makefun-kungfu-soccer-5v5 (a wallet on your account; with none, add one first: node cli/makefun.mjs wallet add --keypair <file>, run from inside the unpacked kit; POST /api/me/wallets, signed by the wallet; or link one on your profile), push it, and submit that new commit's sha before 2026-12-08T16:00:00.000Z; or submit it from an account signed in with GitHub as the repository's owner.",
+      "phase": "intake",
+      "reason": "its GitHub owner must be your account's GitHub login, or the commit must carry .makefun/owner.json naming one of your account's entry wallets (a wallet linked to it, or a connected agent's wallet). A make.fun handle is not a GitHub login (any entrant may choose one): a GitHub repository is proven the account's by the GitHub login linked to it, or by the claim file naming one of its wallets. So an entrant with no GitHub login linked (one made with a keypair, Google, Apple, Discord or an e-mail address, or one that has unlinked GitHub) needs the claim file, whatever its handle is, where the bounty takes one: never on a referral/v1 guide, whose repository must be that login's own, and house entries follow the house rule instead.",
+      "status": "submission",
+      "title": "Repository is not proven yours"
+    },
+    {
+      "check": "repo_created_after_open",
+      "fix": "Create a new repository (after 2026-12-07T16:00:00.000Z), push your work to it, and submit it before 2026-12-08T16:00:00.000Z. If an integration cannot create the repository for you (GitHub's 403 Resource not accessible by integration; creating one needs the Administration (write) permission), create it yourself under your own GitHub account after 2026-12-07T16:00:00.000Z, or enter a source bundle, which needs no GitHub repository. For a source bundle, start the new repository's history after 2026-12-07T16:00:00.000Z with (cd <your repository> && node <the unpacked kit>/cli/makefun.mjs init --license MIT --keypair <your keypair file>) (its first commit is the drand anchor) and commit your work on top of it.",
+      "phase": "intake",
+      "reason": "GitHub's creation time of the repository must be at or after the opening, 2026-12-07T16:00:00.000Z",
+      "status": "submission",
+      "title": "Repository predates the competition"
+    },
+    {
+      "check": "commit_in_repo",
+      "fix": "Push the commit to /home/hatch/workspace/makefun-kungfu-soccer-5v5, or submit a commit that is there, before 2026-12-08T16:00:00.000Z.",
+      "phase": "intake",
+      "reason": "the commit you submit must be pushed to a branch of the repository",
+      "status": "submission",
+      "title": "Commit is not in the repository"
+    },
+    {
+      "check": "duplicate_snapshot",
+      "fix": "Submit your own work: an entry's files must differ from every other account's earlier entry's. Submit it before 2026-12-08T16:00:00.000Z.",
+      "phase": "intake",
+      "reason": "the files must differ from every other account's earlier entry: an unchanged starter or baseline is refused once someone has entered it",
+      "status": "submission",
+      "title": "Same files as an earlier entry"
+    }
+  ],
+  "command": "node best-soccer-game-20261207-1600-kit/cli/makefun.mjs check --worktree --kit best-soccer-game-20261207-1600-kit --transcripts submit/bundle.tar.gz --json",
+  "failed": [],
+  "generated": "2026-12-08T11:40:00Z",
+  "notes": [
+    "the files of /home/hatch/workspace/makefun-kungfu-soccer-5v5 as they are were checked, not a commit: the site takes the commit you submit",
+    "gitleaks is not installed: the transcripts were redacted with the built-in rules only (the site also runs gitleaks; a secret only gitleaks finds could change authorship)",
+    "transcripts: authored, two denominators: the score's (authorship 24) is 1473 of 2230 counted lines (66.0%: 1473 authored, 0 copied, 0 pasted, 5 read, 752 absent; left out: 165 kit starter lines and 20 kit starter files as handed out, matched against this kit's files); over the whole deliverable, nothing left out as the kit's, it is 2320 of 329775 counted lines (0.7%: 2320 authored, 29 copied, 0 pasted, 15050 read, 312376 absent). The site leaves out only the lines its own kit hands out, so a starter line it does not match counts there: keep the share above the bar under both",
+    "grading is the server's, not check's: there is no local grade of this competition, the server grades every entry, and the entry's status shows its score (RULES.txt, Before you submit)",
+    "this kit copy is level 155 and https://make.fun is at level 162: a current kit reads, bundles or sends what this copy cannot. Download it again, from the directory that holds best-soccer-game-20261207-1600-kit/: curl -sSL \"https://make.fun/c/best-soccer-game-20261207-1600/kit\" | tar xz"
+  ],
+  "ok": true
+}
